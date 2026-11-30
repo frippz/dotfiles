@@ -24,9 +24,6 @@
       }
     }
   },
-  "tui": "fullscreen",
-  "theme": "auto",
-  "agentPushNotifEnabled": true,
   "pluginConfigs": {
     "lot-map@lot-map": {
       "options": {
@@ -41,5 +38,9 @@
         "terminalView": "text"
       }
     }
-  }
+  },
+  "tui": "fullscreen",
+  "theme": "auto",
+  "agentPushNotifEnabled": true,
+  "advisorModel": "opus"
 }
