@@ -1,5 +1,12 @@
 -- Quickstart configs for Nvim LSP
 
+-- Show the diagnostic jumped to in a float (replaces the deprecated `float` jump option)
+local function open_diagnostic_float(diagnostic, bufnr)
+  if diagnostic then
+    vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+  end
+end
+
 return {
   "neovim/nvim-lspconfig",
 
@@ -16,14 +23,14 @@ return {
     {
       "dp",
       function()
-        vim.diagnostic.jump({ count = -1, float = true })
+        vim.diagnostic.jump({ count = -1, on_jump = open_diagnostic_float })
       end,
       desc = "Go to previous diagnostic",
     },
     {
       "dn",
       function()
-        vim.diagnostic.jump({ count = 1, float = true })
+        vim.diagnostic.jump({ count = 1, on_jump = open_diagnostic_float })
       end,
       desc = "Go to next diagnostic",
     },
