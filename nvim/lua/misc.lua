@@ -32,16 +32,16 @@ vim.opt.listchars = {
   space = "·",
 }
 
--- Highlight yank
+-- Highlight yanked and put text
 local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
 
-vim.api.nvim_create_autocmd("TextYankPost", {
-  callback = function()
-    -- Only highlight when the yank is done via visual mode or a normal mode command
-    if vim.v.event.operator == "y" and vim.v.event.regtype ~= "" then
-      -- Temporarily highlight the yanked region
-      vim.hl.on_yank({ higroup = "IncSearch", timeout = 500 })
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+  callback = function(ev)
+    -- Skip yanks from other operators (d, c, …)
+    if ev.event == "TextYankPost" and vim.v.event.operator ~= "y" then
+      return
     end
+    vim.hl.hl_op({ higroup = "IncSearch", timeout = 500 })
   end,
   group = highlight_group,
 })
