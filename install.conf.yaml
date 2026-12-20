@@ -6,6 +6,7 @@
 - clean: ["~"]
 
 - create:
+    - ~/.config/finicky
     - ~/.config/nvim
     - ~/.config/mise
     - ~/.config/tmux
@@ -14,6 +15,7 @@
 - link:
     ~/.zshrc: zsh/zshrc
     ~/.scripts: scripts
+    ~/.config/finicky/finicky.ts: finicky/finicky.ts
     ~/.config/ghostty: ghostty
     ~/.config/mise/config.toml: mise/config.toml
     ~/.config/nvim/init.lua: nvim/init.lua
