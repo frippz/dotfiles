@@ -21,5 +21,12 @@ export default {
       match: (_url, { opener }) => opener?.bundleId === "com.microsoft.teams2",
       browser: zenSpace("{6abc79a0-e973-46a9-9940-bd07b5187bca}"),
     },
+    {
+      // Work domains (and their subdomains) clicked in Slack
+      match: (url, { opener }) =>
+        opener?.bundleId === "com.tinyspeck.slackmacgap" &&
+        /(^|\.)(livingit|devingit)\.se$/.test(url.hostname),
+      browser: zenSpace("{a202a3ee-7074-445d-8423-1efe3d812c36}"),
+    },
   ],
 } satisfies FinickyConfig;
