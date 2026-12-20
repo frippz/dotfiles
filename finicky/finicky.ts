@@ -28,5 +28,17 @@ export default {
         /(^|\.)(livingit|devingit)\.se$/.test(url.hostname),
       browser: zenSpace("{a202a3ee-7074-445d-8423-1efe3d812c36}"),
     },
+    {
+      // GitHub links clicked in Slack
+      match: (url, { opener }) =>
+        opener?.bundleId === "com.tinyspeck.slackmacgap" &&
+        /(^|\.)github\.com$/.test(url.hostname),
+      browser: "app.zen-browser.zen",
+    },
+    {
+      // Links clicked in the Claude desktop app; Zen's Space Routing picks the Space
+      match: (_url, { opener }) => opener?.bundleId === "com.anthropic.claudefordesktop",
+      browser: "app.zen-browser.zen",
+    },
   ],
 } satisfies FinickyConfig;
